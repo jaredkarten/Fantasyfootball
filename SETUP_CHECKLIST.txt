@@ -1,0 +1,142 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║         YAHOO FANTASY FOOTBALL DASHBOARD - SETUP CHECKLIST                   ║
+║                                                                              ║
+║  Print this or keep it open while you set up!                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+PRE-SETUP CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [ ] Python is installed
+      → Test: Open Command Prompt, type: python --version
+      → Should show: Python 3.x.x
+
+  [ ] I have a Yahoo Developer account
+      → Sign up at: https://developer.yahoo.com
+
+  [ ] I created a Yahoo app and have these ready:
+      → Client ID: _________________________________________________
+      → Client Secret: ____________________________________________
+      → App ID: ____________________________________________________
+
+  [ ] My Yahoo app settings are correct:
+      → Redirect URI: http://localhost:5000/callback
+      → API Permissions: Fantasy Sports (Read) is checked
+      → OAuth Client Type: Confidential Client
+
+
+SETUP STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Generate Config Files
+  [ ] Double-clicked: setup.bat
+  [ ] Saw message: "Secret key saved to: backend/SECRET_KEY.txt"
+  [ ] Files created: backend/.env and backend/SECRET_KEY.txt
+
+
+STEP 2: Open Config Files for Editing
+  [ ] Double-clicked: open-config-files.bat
+  [ ] Notepad opened with SECRET_KEY.txt
+  [ ] Notepad opened with .env
+
+
+STEP 3: Copy Secret Key
+  [ ] Found the long random string in SECRET_KEY.txt
+  [ ] Copied it (Ctrl+C or right-click → Copy)
+
+
+STEP 4: Fill In .env File
+  [ ] Pasted secret key into: FLASK_SECRET_KEY=
+  [ ] Filled in: YAHOO_CLIENT_ID=
+  [ ] Filled in: YAHOO_CLIENT_SECRET=
+  [ ] Filled in: YAHOO_APP_ID=
+  [ ] Left LEAGUE_ID as: 44817
+  [ ] Left GAME_ID as: 449
+  [ ] Left REDIRECT_URI as: http://localhost:5000/callback
+  [ ] Saved the file (Ctrl+S)
+  [ ] Closed Notepad
+
+
+STEP 5: Install Python Dependencies (ONE TIME ONLY!)
+  [ ] Opened Command Prompt
+  [ ] Ran: cd yahoo-fantasy-app\backend
+  [ ] Ran: pip install -r requirements.txt
+  [ ] Waited for installation to complete (1-2 minutes)
+  [ ] Saw no errors
+
+
+STEP 6: Start Backend Server
+  [ ] Double-clicked: start-backend.bat
+  [ ] Black window opened
+  [ ] Saw: "✅ Environment configured correctly"
+  [ ] Saw: "🚀 Server starting on http://localhost:5000"
+  [ ] Left window open (DO NOT CLOSE!)
+
+
+STEP 7: Start Frontend Server
+  [ ] Double-clicked: start-frontend.bat
+  [ ] Another black window opened
+  [ ] Saw: "Serving HTTP on 0.0.0.0 port 8000"
+  [ ] Left window open (DO NOT CLOSE!)
+
+
+STEP 8: Access Dashboard
+  [ ] Opened web browser (Chrome, Firefox, Edge)
+  [ ] Went to: http://localhost:8000
+  [ ] Saw the Fantasy Football Dashboard page
+  [ ] Clicked: "Login with Yahoo"
+  [ ] Yahoo asked for authorization
+  [ ] Clicked: "Agree"
+  [ ] Got redirected back to dashboard
+  [ ] Data loaded successfully!
+
+
+SUCCESS! 🎉
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If all boxes are checked, you're done! Your dashboard is ready to use.
+
+
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: setup.bat closes immediately
+Fix: The window should stay open. If it closes, check that Python is installed.
+
+Problem: Can't find .env file
+Fix: It might be hidden. In File Explorer: View → Show → File name extensions
+
+Problem: Backend shows "Environment variable not set"
+Fix: Check your .env file - make sure you replaced ALL the "your_xxx_here" values
+
+Problem: Backend shows "Invalid credentials"
+Fix: Double-check your Client ID and Secret in .env match Yahoo Developer Console
+
+Problem: "Module not found" when starting backend
+Fix: You forgot to install dependencies! Run: pip install -r requirements.txt
+
+Problem: Browser shows "Can't connect"
+Fix: Make sure both .bat files are running (2 black windows should be open)
+
+Problem: "Not authenticated" in browser
+Fix: Click "Login with Yahoo" button. If still fails, check .env credentials.
+
+Problem: Yahoo shows redirect error
+Fix: In Yahoo Developer Console, Redirect URI must be exactly:
+     http://localhost:5000/callback (no spaces, no trailing slash)
+
+
+GETTING HELP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 Detailed guide: EASY_SETUP.md
+📖 Full docs: README.md
+📖 Quick reference: QUICKSTART.md
+
+For Yahoo API help: https://developer.yahoo.com/fantasysports/guide/
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Notes:

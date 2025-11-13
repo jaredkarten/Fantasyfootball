@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Football League Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>Dan Wulf Fan Club</h1>
+                <div class="toggle-group">
+                    <label class="theme-toggle">
+                        <input type="checkbox" id="theme-toggle-checkbox">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">
+                            <span class="light-icon">☀️</span>
+                            <span class="dark-icon">🌙</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+            <div id="auth-section">
+                <button id="login-btn" class="btn btn-primary">Login with Yahoo</button>
+                <button id="logout-btn" class="btn btn-secondary" style="display: none;">Logout</button>
+            </div>
+        </header>
+
+        <div id="content" style="display: none;">
+            <div class="championship-banner">
+                <div class="champion-trophy">🏆</div>
+                <div class="champion-text">
+                    <div class="champion-title">2024-2025 Dan Wulf Fan Club Champion</div>
+                    <div class="champion-team">The Gizzards</div>
+                </div>
+                <div class="champion-trophy">🏆</div>
+            </div>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="standings">Standings</button>
+                <button class="tab-btn" data-tab="scoreboard">This Week</button>
+                <button class="tab-btn" data-tab="nfl-scores">NFL Scores</button>
+                <button class="tab-btn" data-tab="player-search">🔍 Player Search</button>
+                <button class="tab-btn" data-tab="trash-talk">📰 Weekly Newsletter</button>
+            </nav>
+
+            <div class="tab-content">
+                <!-- Standings Tab -->
+                <div id="standings-tab" class="tab-pane active">
+                    <div class="section-header">
+                        <h2>League Standings</h2>
+                        <button id="refresh-standings" class="btn btn-small">Refresh</button>
+                    </div>
+                    <div id="standings-container" class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading standings...</p>
+                    </div>
+                </div>
+
+                <!-- Scoreboard Tab -->
+                <div id="scoreboard-tab" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Weekly Matchups</h2>
+                        <div>
+                            <select id="week-selector" class="select">
+                                <!-- Populated dynamically -->
+                            </select>
+                            <button id="refresh-scoreboard" class="btn btn-small">Refresh</button>
+                        </div>
+                    </div>
+                    <div id="scoreboard-container" class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading matchups...</p>
+                    </div>
+                </div>
+
+                <!-- NFL Scores Tab -->
+                <div id="nfl-scores-tab" class="tab-pane">
+                    <div class="section-header">
+                        <h2>NFL Scores</h2>
+                        <div>
+                            <select id="nfl-week-selector" class="select">
+                                <!-- Populated dynamically -->
+                            </select>
+                            <button id="refresh-nfl-scores" class="btn btn-small">Refresh</button>
+                        </div>
+                    </div>
+                    <div id="nfl-scores-container" class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading NFL scores...</p>
+                    </div>
+                </div>
+
+                <!-- Player Search Tab -->
+                <div id="player-search-tab" class="tab-pane">
+                    <div class="section-header">
+                        <h2>🔍 Player Search</h2>
+                    </div>
+                    <div class="player-search-page">
+                        <div class="search-box-large">
+                            <input type="text" id="league-player-search" class="search-input-large" placeholder="Search for any player in the league..." />
+                            <div class="search-hint">💡 Search by player name (e.g., "Patrick Mahomes", "CMC", "Kelce")</div>
+                        </div>
+                        <div id="player-search-results">
+                            <div class="search-empty-state">
+                                <div class="search-icon">🔍</div>
+                                <h3>Find Any Player</h3>
+                                <p>Search for a player to see which team they're on and their recent stats</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Newsletter Tab -->
+                <div id="trash-talk-tab" class="tab-pane">
+                    <div class="section-header">
+                        <h2>📰 Weekly Newsletter</h2>
+                        <select id="trash-talk-week-selector" class="select">
+                            <!-- Populated dynamically -->
+                        </select>
+                        <button id="refresh-trash-talk" class="btn btn-small">Generate Newsletter</button>
+                    </div>
+                    <div id="trash-talk-container" class="loading">
+                        <div class="spinner"></div>
+                        <p>Generating newsletter...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="login-prompt" class="login-prompt">
+            <div class="prompt-card">
+                <h2>Welcome to Your Fantasy League</h2>
+                <p>Please login with your Yahoo account to view your league data.</p>
+                <button id="login-btn-large" class="btn btn-primary btn-large">Login with Yahoo</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Last Updated: <span id="last-updated">Never</span></p>
+        <p>Data updates automatically every 30 minutes during game days</p>
+    </footer>
+
+    <!-- Matchup Detail Modal -->
+    <div id="matchup-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="matchup-modal-body">
+                <div class="loading"><div class="spinner"></div><p>Loading matchup details...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Detail Modal -->
+    <div id="team-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close team-modal-close">&times;</span>
+            <div id="team-modal-body">
+                <div class="loading"><div class="spinner"></div><p>Loading team roster...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Stats Breakdown Modal -->
+    <div id="stats-modal" class="modal">
+        <div class="modal-content modal-small">
+            <span class="modal-close stats-modal-close">&times;</span>
+            <div id="stats-modal-body">
+                <div class="loading"><div class="spinner"></div><p>Loading player stats...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Detail Modal -->
+    <div id="player-detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close player-detail-close">&times;</span>
+            <div id="player-detail-body">
+                <div class="loading"><div class="spinner"></div><p>Loading player details...</p></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

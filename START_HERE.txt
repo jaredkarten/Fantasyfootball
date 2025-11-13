@@ -1,0 +1,97 @@
+================================================================================
+         YAHOO FANTASY FOOTBALL DASHBOARD - START HERE!
+================================================================================
+
+Welcome! This guide will get you up and running in 5 simple steps.
+
+
+STEP 1: Run Setup
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📌 Double-click: setup.bat
+  ✅ This creates your .env file and generates a secret key
+
+
+STEP 2: Open Your Config Files
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📌 Double-click: open-config-files.bat
+  ✅ This opens SECRET_KEY.txt and .env in Notepad
+
+
+STEP 3: Fill In Your Credentials
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  In the .env file, replace these values:
+
+  YAHOO_CLIENT_ID      → Get from https://developer.yahoo.com/apps/
+  YAHOO_CLIENT_SECRET  → Get from https://developer.yahoo.com/apps/
+  YAHOO_APP_ID         → Get from https://developer.yahoo.com/apps/
+  FLASK_SECRET_KEY     → Copy from SECRET_KEY.txt
+
+  💡 Leave LEAGUE_ID, GAME_ID, and REDIRECT_URI as they are!
+  💾 Save the file (Ctrl+S)
+
+
+STEP 4: Install Dependencies (ONE TIME ONLY)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Open Command Prompt and run:
+
+  cd yahoo-fantasy-app\backend
+  pip install -r requirements.txt
+
+  ⏳ This takes 1-2 minutes. Wait for it to finish!
+
+
+STEP 5: Start the App
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📌 Double-click: start-backend.bat     (keep this window open!)
+  📌 Double-click: start-frontend.bat    (keep this window open too!)
+
+  🌐 Open browser to: http://localhost:8000
+  🔐 Click "Login with Yahoo"
+  ✅ Authorize the app
+  🎉 Done!
+
+
+DAILY USAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  After setup, just:
+  1. Run start-backend.bat
+  2. Run start-frontend.bat
+  3. Go to http://localhost:8000
+
+
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ❌ "Module not found"
+     → You skipped Step 4! Install dependencies first.
+
+  ❌ "Not authenticated"
+     → Check your .env file credentials are correct
+
+  ❌ "Failed to fetch"
+     → Make sure start-backend.bat is running
+
+  ❌ Yahoo redirect error
+     → In Yahoo Developer Console, set Redirect URI to:
+       http://localhost:5000/callback
+
+
+NEED MORE HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📖 Read: EASY_SETUP.md       (detailed step-by-step with screenshots)
+  📖 Read: README.md            (full documentation)
+  📖 Read: QUICKSTART.md        (quick reference guide)
+
+
+HELPER SCRIPTS IN THIS FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  setup.bat              → Creates .env and generates secret key
+  open-config-files.bat  → Opens SECRET_KEY.txt and .env for editing
+  start-backend.bat      → Starts the Python Flask server
+  start-frontend.bat     → Starts the web server
+
+  Double-click any of these to run them!
+
+
+================================================================================
+                           You got this! 🏈
+================================================================================
